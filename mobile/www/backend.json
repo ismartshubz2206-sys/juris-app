@@ -1,0 +1,4 @@
+{
+  "currentUrl": "https://actually-hello-ending-burn.trycloudflare.com",
+  "note": "The HTTPS address of the running JURIS backend (Next.js server). Edit and re-sync via 'npx cap sync android' after changing, or change it at runtime in the app (settings gear) without rebuilding."
+}

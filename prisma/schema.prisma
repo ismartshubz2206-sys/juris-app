@@ -1,0 +1,78 @@
+// JURIS — Personal AI Law Tutor
+// PostgreSQL (Neon) persistence for a single-user personal study application.
+
+generator client {
+  provider      = "prisma-client-js"
+  // No explicit linux target needed: `prisma generate` re-runs inside Vercel's
+  // Linux build image (postinstall / build script), where "native" resolves to
+  // the correct engine for the deployment runtime.
+  binaryTargets = ["native"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // Neon pooled connection (application traffic)
+  directUrl = env("DIRECT_URL") // Neon direct connection (migrations / admin)
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  title     String    @default("New conversation")
+  mode      String    @default("chat") // chat | explain | deep | exam | case | revision
+  subject   String?
+  marks     Int?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String // user | assistant
+  content        String
+  isDemo         Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+model SubjectSelection {
+  id         String   @id @default(cuid())
+  subject    String   @unique
+  selectedAt DateTime @default(now())
+}
+
+model TopicProgress {
+  id        String   @id @default(cuid())
+  subject   String
+  title     String
+  status    String   @default("learning") // learning | understood | revision
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([subject, title])
+}
+
+model QuizResult {
+  id        String   @id @default(cuid())
+  subject   String?
+  topic     String?
+  total     Int
+  correct   Int
+  createdAt DateTime @default(now())
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  kind      String   @default("saved") // saved (AI explanation) | personal
+  createdAt DateTime @default(now())
+}
+
+model AppSetting {
+  key   String @id
+  value String
+}

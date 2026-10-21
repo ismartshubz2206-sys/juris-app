@@ -1,0 +1,490 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-lora);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-juris-violet: var(--juris-violet);
+  --color-juris-lavender: var(--juris-lavender);
+  --color-juris-mist: var(--juris-mist);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+/* ==========================================================================
+   JURIS design tokens — permanent premium dark theme (single theme by design)
+   ========================================================================== */
+:root {
+  --radius: 1rem;
+
+  --background: #07050c;
+  --foreground: #eceaf6;
+
+  --card: #0d0a17;
+  --card-foreground: #eceaf6;
+
+  --popover: #131022;
+  --popover-foreground: #eceaf6;
+
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+
+  --secondary: rgba(255, 255, 255, 0.05);
+  --secondary-foreground: #d9d4ee;
+
+  --muted: rgba(255, 255, 255, 0.045);
+  --muted-foreground: #8e87a8;
+
+  --accent: rgba(139, 92, 246, 0.14);
+  --accent-foreground: #c4b5fd;
+
+  --destructive: #fb7185;
+
+  --border: rgba(167, 139, 250, 0.14);
+  --input: rgba(167, 139, 250, 0.18);
+  --ring: #8b5cf6;
+
+  --chart-1: #a78bfa;
+  --chart-2: #c4b5fd;
+  --chart-3: #7c3aed;
+  --chart-4: #f0abfc;
+  --chart-5: #6d28d9;
+
+  --sidebar: #0d0a17;
+  --sidebar-foreground: #eceaf6;
+  --sidebar-primary: #8b5cf6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(139, 92, 246, 0.14);
+  --sidebar-accent-foreground: #c4b5fd;
+  --sidebar-border: rgba(167, 139, 250, 0.14);
+  --sidebar-ring: #8b5cf6;
+
+  /* JURIS brand tokens */
+  --juris-violet: #8b5cf6;
+  --juris-lavender: #c4b5fd;
+  --juris-mist: #8e87a8;
+}
+
+.dark {
+  --background: #07050c;
+  --foreground: #eceaf6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  ::selection {
+    background: rgba(139, 92, 246, 0.35);
+    color: #ffffff;
+  }
+}
+
+/* ==========================================================================
+   Glassmorphism & glow (carefully controlled)
+   ========================================================================== */
+.glass {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-deep {
+  background: rgba(13, 10, 23, 0.72);
+  border: 1px solid rgba(167, 139, 250, 0.14);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.glow-violet {
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.28),
+    0 8px 32px -8px rgba(139, 92, 246, 0.45),
+    0 2px 12px -2px rgba(76, 29, 149, 0.5);
+}
+
+.glow-soft {
+  box-shadow: 0 10px 40px -12px rgba(139, 92, 246, 0.28);
+}
+
+.glow-heart {
+  box-shadow:
+    0 0 18px 2px rgba(244, 114, 182, 0.55),
+    0 0 42px 8px rgba(139, 92, 246, 0.35);
+}
+
+.text-gradient-violet {
+  background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 55%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-glow-lavender {
+  text-shadow:
+    0 0 14px rgba(167, 139, 250, 0.55),
+    0 0 42px rgba(139, 92, 246, 0.3);
+}
+
+/* Ambient aurora backdrop for the app */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(52rem 30rem at 82% -12%, rgba(124, 58, 237, 0.16), transparent 60%),
+    radial-gradient(40rem 26rem at -18% 12%, rgba(91, 33, 182, 0.14), transparent 62%),
+    radial-gradient(60rem 40rem at 50% 118%, rgba(76, 29, 149, 0.12), transparent 65%),
+    #07050c;
+}
+
+.aurora-veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    42rem 42rem at 50% 40%,
+    rgba(139, 92, 246, 0.05),
+    transparent 70%
+  );
+}
+
+/* ==========================================================================
+   Keyframes — gentle, premium, battery-friendly
+   ========================================================================== */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.03);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.55s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease both;
+}
+
+.animate-breathe {
+  animation: breathe 4.5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.typing-dot {
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+
+.shimmer-line {
+  background: linear-gradient(
+    90deg,
+    rgba(167, 139, 250, 0.08) 25%,
+    rgba(196, 181, 253, 0.28) 50%,
+    rgba(167, 139, 250, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+
+/* ==========================================================================
+   Scrollbars — thin, violet-tinted
+   ========================================================================== */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.35) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.32);
+  border-radius: 999px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   Markdown rendering for tutor messages
+   ========================================================================== */
+.md {
+  font-size: 0.925rem;
+  line-height: 1.72;
+  color: #ddd8f0;
+  word-break: break-word;
+}
+.md > *:first-child {
+  margin-top: 0;
+}
+.md > *:last-child {
+  margin-bottom: 0;
+}
+.md p {
+  margin: 0.65em 0;
+}
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  color: #f1edfb;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 1.15em 0 0.5em;
+}
+.md h1 {
+  font-size: 1.12rem;
+}
+.md h2 {
+  font-size: 1.05rem;
+}
+.md h3 {
+  font-size: 0.98rem;
+  color: #c4b5fd;
+}
+.md h4 {
+  font-size: 0.93rem;
+  color: #c4b5fd;
+}
+.md strong {
+  color: #f3f0ff;
+  font-weight: 600;
+}
+.md em {
+  color: #cfc7ee;
+}
+.md ul,
+.md ol {
+  margin: 0.6em 0;
+  padding-left: 1.35em;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li {
+  margin: 0.3em 0;
+}
+.md li::marker {
+  color: #a78bfa;
+}
+.md blockquote {
+  border-left: 2px solid rgba(139, 92, 246, 0.55);
+  padding: 0.15em 0 0.15em 0.9em;
+  margin: 0.8em 0;
+  color: #b7aee0;
+  font-style: italic;
+}
+.md code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.84em;
+  background: rgba(139, 92, 246, 0.13);
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+  color: #d6c9ff;
+}
+.md pre {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(167, 139, 250, 0.14);
+  border-radius: 12px;
+  padding: 0.85em 1em;
+  overflow-x: auto;
+  margin: 0.8em 0;
+}
+.md pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}
+.md hr {
+  border: none;
+  height: 1px;
+  background: rgba(167, 139, 250, 0.16);
+  margin: 1.2em 0;
+}
+.md table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8em 0;
+  font-size: 0.86rem;
+}
+.md th,
+.md td {
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  padding: 0.45em 0.65em;
+  text-align: left;
+}
+.md th {
+  background: rgba(139, 92, 246, 0.1);
+  color: #e6e0fa;
+}
+.md a {
+  color: #c4b5fd;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(196, 181, 253, 0.4);
+}
+
+/* ==========================================================================
+   Safe areas (notch / gesture bar)
+   ========================================================================== */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ==========================================================================
+   Reduced motion — respect user preference
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .typing-dot,
+  .animate-breathe,
+  .animate-float-slow,
+  .shimmer-line {
+    animation: none !important;
+  }
+}
