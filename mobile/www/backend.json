@@ -1,4 +1,4 @@
 {
-  "currentUrl": "https://actually-hello-ending-burn.trycloudflare.com",
-  "note": "The HTTPS address of the running JURIS backend (Next.js server). Edit and re-sync via 'npx cap sync android' after changing, or change it at runtime in the app (settings gear) without rebuilding."
+  "currentUrl": "https://juris-app-green.vercel.app",
+  "note": "The permanent production deployment (Vercel). The launcher connects automatically — there is no in-app configuration. To change it, edit this file and run scripts\\build-apk.cmd."
 }

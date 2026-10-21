@@ -1,15 +1,11 @@
-# JURIS — start the backend for SELF-HOSTING (production server + HTTPS tunnel).
+# JURIS — LEGACY self-hosting fallback (production server + HTTPS tunnel).
 #
-# NOTE: since the move to Neon PostgreSQL + Vercel, the permanent home of the
-# app is the Vercel deployment (see DEPLOYMENT.md). Keep this script only as a
-# local fallback — it requires DATABASE_URL / DIRECT_URL (Neon) in .env.
-#
-# It starts (if needed):
+# NOTE: the final APK (JURIS-debugv2) connects automatically to the permanent
+# Vercel deployment and has NO in-app address entry. This script is kept only
+# for the OLD v1 APK, which allowed pasting a tunnel address. It starts
+# (if needed):
 #   1. the JURIS production server on http://127.0.0.1:3000, and
-#   2. an HTTPS tunnel (https://...trycloudflare.com) so the Android app
-#      can reach it securely.
-# Then it prints the new address — paste it in the phone app:
-#   JURIS -> gear icon (top right) -> Save & connect.
+#   2. an HTTPS tunnel (https://...trycloudflare.com).
 #
 # Run:  scripts\start-juris-backend.cmd   (double-click works too)
 
@@ -84,8 +80,8 @@ if ($existing) {
   if ($url) {
     Write-Host "  JURIS is live at:  $url" -ForegroundColor Magenta
     Write-Host ''
-    Write-Host '  On the phone:  open JURIS  ->  gear icon (top right)  ->  paste this address'
-    Write-Host '                ->  Save & connect.  (The address is remembered on the phone.)'
+    Write-Host '  (Legacy v1 APK only: paste this address in the old connector settings.)'
+    Write-Host '  (The final APK connects automatically to the Vercel deployment.)'
     $url | Set-Content -Encoding ascii (Join-Path $root 'mobile\www\backend-latest.txt')
   } else {
     Write-Host 'Could not read the tunnel address - check .build-info\cloudflared-current.log' -ForegroundColor Red

@@ -8,9 +8,10 @@ This guide moves JURIS off the PC-tunnel setup to a permanent cloud deployment:
 | **Neon (Free)** | Yes | PostgreSQL database (replaces the local SQLite file) |
 | **Google AI Studio** | Free quota | Gemini API — called only by the server, key never in the client |
 
-The Android APK keeps working: its launcher connects to whatever HTTPS backend
-address is configured (changeable in-app via the ⚙ icon, or permanently via
-`scripts\point-apk-at-production.cmd`).
+The Android APK launcher connects automatically to the production deployment
+bundled inside the app — the student never enters anything. If the address
+ever changes, `scripts\point-apk-at-production.cmd` updates the bundle and
+rebuilds the APK.
 
 > **Never paste secrets into chats or commits.** Every credential below goes
 > only into your local `.env` file or the Vercel dashboard.
@@ -136,10 +137,9 @@ it still works.
 scripts\point-apk-at-production.cmd https://<your-app>.vercel.app
 ```
 
-This updates the launcher URL + the WebView allowlist and rebuilds
-`android-output\JURIS-debug.apk`. For a phone where the app is already
-installed, just open JURIS → **⚙** → paste the new address → **Save & connect**
-(no rebuild needed).
+This updates the bundled launcher URL + the WebView allowlist and rebuilds
+`android-output\JURIS-debugv2.apk`. Reinstall the new APK on the phone —
+there is no in-app configuration (by design).
 
 ## Security notes
 

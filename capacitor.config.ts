@@ -3,14 +3,16 @@ import type { CapacitorConfig } from "@capacitor/cli";
 /**
  * JURIS — Android packaging (Capacitor).
  *
- * Architecture: the Next.js app runs as a hosted backend (server-side AI +
- * Prisma/SQLite cannot live inside an APK). The APK bundles a small branded
- * connector page (mobile/www) that verifies the backend is reachable over
- * HTTPS and then loads the real application inside the WebView.
+ * Architecture: the Next.js app runs as a hosted backend on Vercel
+ * (server-side Gemini + Neon PostgreSQL cannot live inside an APK). The APK
+ * bundles a small branded connector page (mobile/www) that automatically
+ * verifies the production deployment is reachable over HTTPS and then loads
+ * the real application inside the WebView. The student never enters a URL,
+ * an API key, or any configuration — it just works.
  *
- * allowNavigation permits in-WebView navigation only to the backend hosts —
- * every other external link still opens in the system browser (Capacitor
- * default). Wildcards are supported by Capacitor's HostMask matcher.
+ * allowNavigation permits in-WebView navigation ONLY to the production host —
+ * every other external link opens in the system browser (Capacitor default).
+ * cleartext stays disabled: HTTPS exclusively.
  */
 const config: CapacitorConfig = {
   appId: "com.juris.lawtutor",
@@ -18,11 +20,8 @@ const config: CapacitorConfig = {
   webDir: "mobile/www",
   backgroundColor: "#07050c",
   server: {
-    // Quick tunnels are used for the hosted backend; any *.trycloudflare.com
-    // URL is permitted so a restarted tunnel works without an APK rebuild.
-    // For a permanent domain (e.g. juris.example.com) add it here, or ask the
-    // app's user to change the address from the connector's settings screen.
-    allowNavigation: ["*.trycloudflare.com"],
+    // Only the permanent production deployment may load inside the app.
+    allowNavigation: ["juris-app-green.vercel.app"],
     cleartext: false,
   },
   plugins: {

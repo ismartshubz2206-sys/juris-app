@@ -113,19 +113,33 @@ test("no API key in client code or the Android wrapper", () => {
   assert.ok(!example.includes("AQ."), ".env.example must not contain a real key");
 });
 
-test("Android wrapper is intact: app id, connector, configurable backend", () => {
+test("Android wrapper is intact: app id, launcher, production backend", () => {
   const cap = read("capacitor.config.ts");
   assert.ok(cap.includes('"com.juris.lawtutor"'), "application id preserved");
   assert.ok(cap.includes("appName: \"JURIS\""), "app name preserved");
-  assert.ok(cap.includes('"*.trycloudflare.com"'), "backend navigation allowlist preserved");
-  assert.ok(cap.includes('webDir: "mobile/www"'), "connector web dir preserved");
-
-  const connector = read("mobile/www/index.html");
-  assert.ok(connector.includes("healthCheck"), "connector still health-checks the backend");
-  assert.ok(connector.includes("https:"), "connector still enforces HTTPS");
-  assert.ok(readFileSync(path.join(ROOT, "mobile/www/backend.json"), "utf8").includes("https://"),
-    "bundled backend address remains configurable");
+  assert.ok(cap.includes('"juris-app-green.vercel.app"'), "production host is the only allowed in-WebView host");
+  assert.ok(!cap.includes("trycloudflare"), "temporary tunnel hosts are gone from the allowlist");
+  assert.ok(cap.includes("cleartext: false"), "cleartext stays disabled — HTTPS only");
+  assert.ok(cap.includes('webDir: "mobile/www"'), "launcher web dir preserved");
 
   const gradle = read("android/app/build.gradle");
   assert.ok(gradle.includes('applicationId "com.juris.lawtutor"'), "Android app id preserved");
+});
+
+test("launcher auto-connects to production with zero user configuration", () => {
+  const connector = read("mobile/www/index.html");
+  assert.ok(connector.includes("healthCheck"), "launcher still health-checks the backend");
+  assert.ok(connector.includes("https:"), "launcher still enforces HTTPS");
+  assert.ok(connector.includes("location.replace(seedUrl"), "launcher auto-redirects into the app");
+
+  // No end-user configuration of any kind:
+  assert.ok(!connector.includes("url-input"), "no URL input field");
+  assert.ok(!connector.includes("gear"), "no settings gear");
+  assert.ok(!connector.includes("Server settings"), "no settings screen");
+  assert.ok(!connector.includes("Save & connect"), "no save/connect buttons");
+  assert.ok(!/localStorage\.(get|set)Item/.test(connector), "no user-stored backend address");
+
+  const backend = JSON.parse(read("mobile/www/backend.json"));
+  assert.equal(backend.currentUrl, "https://juris-app-green.vercel.app",
+    "the bundled address is exactly the verified production deployment");
 });

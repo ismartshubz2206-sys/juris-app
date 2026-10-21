@@ -8,7 +8,6 @@
   :root {
     --bg: #07050c;
     --lav: #c4b5fd;
-    --vio: #7c3aed;
     --text: #e8e4f4;
     --mist: #9d94b8;
   }
@@ -39,7 +38,9 @@
   .wordmark { font-size: 29px; font-weight: 600; letter-spacing: .32em; text-indent: .32em; color: #efeafd; margin: 0 0 6px; }
   .tagline { font-size: 13px; color: var(--mist); margin: 0 0 24px; }
   .status { font-size: 14px; color: var(--mist); min-height: 21px; margin: 0 0 16px; }
-  .glass { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); border-radius: 18px; padding: 16px; }
+  .hidden { display: none !important; }
+  .err-title { font-size: 18px; font-weight: 600; color: #f3eefc; margin: 0 0 8px; text-align: center; }
+  .err-text { font-size: 14px; color: var(--mist); line-height: 1.6; margin: 0 0 16px; text-align: center; }
   button.btn {
     appearance: none; border: 0; border-radius: 14px; padding: 13px 20px; width: 100%;
     font-size: 15px; font-weight: 600; color: #fff;
@@ -48,32 +49,10 @@
     cursor: pointer; transition: opacity .15s ease;
   }
   button.btn:active { transform: translateY(1px); opacity: .92; }
-  button.ghost {
-    background: transparent; color: var(--lav);
-    border: 1px solid rgba(196,181,253,.35); box-shadow: none; margin-top: 10px;
-  }
-  input {
-    width: 100%; padding: 13px 14px; font-size: 15px; border-radius: 14px; color: var(--text);
-    background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.14); outline: none;
-  }
-  input:focus { border-color: #8b5cf6; }
-  .hint { font-size: 12px; color: var(--mist); line-height: 1.55; margin-top: 12px; text-align: left; }
-  .hidden { display: none !important; }
-  .err-title { font-size: 18px; font-weight: 600; color: #f3eefc; margin: 0 0 8px; text-align: center; }
-  .err-text { font-size: 14px; color: var(--mist); line-height: 1.6; margin: 0 0 16px; text-align: center; }
-  .gear {
-    position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 14px;
-    background: none; border: 0; color: var(--mist); opacity: .4; font-size: 19px;
-    line-height: 1; padding: 10px; cursor: pointer;
-  }
-  .urlline { font-size: 12px; color: rgba(157,148,184,.85); margin-top: 8px; word-break: break-all; }
-  .linkbtn { background: none; border: 0; color: var(--lav); font-size: 13px; margin-top: 10px; cursor: pointer; text-decoration: underline; padding: 4px; }
 </style>
 </head>
 <body>
-  <button class="gear" id="gear" aria-label="Server settings">&#9881;</button>
-
-  <!-- Connecting view -->
+  <!-- Connecting view (shown automatically on every launch) -->
   <div class="stage" id="connecting">
     <div class="orb-wrap"><div class="orb" aria-hidden="true"></div></div>
     <h1 class="wordmark">JURIS</h1>
@@ -81,62 +60,43 @@
     <p class="status" id="status">Opening your study space&hellip;</p>
   </div>
 
-  <!-- Error view -->
+  <!-- Error view (retry only — no configuration screens) -->
   <div class="stage hidden" id="error">
     <div class="orb-wrap"><div class="orb" aria-hidden="true"></div></div>
-    <h2 class="err-title">JURIS can't reach the server</h2>
+    <h2 class="err-title">JURIS needs the internet</h2>
     <p class="err-text">
-      Your tutor lives on a server that isn't reachable right now.
-      Make sure the JURIS server on your computer is running (and connected),
-      then try again &mdash; or enter the server address below.
+      Your tutor lives online. Check that the phone is connected to the internet,
+      then try again &mdash; nothing else is needed.
     </p>
     <button class="btn" id="retry">Try again</button>
-    <button class="btn ghost" id="open-settings">Change server address</button>
-    <p class="urlline" id="tried-url"></p>
-  </div>
-
-  <!-- Settings view -->
-  <div class="stage hidden" id="settings">
-    <div class="orb-wrap"><div class="orb" aria-hidden="true"></div></div>
-    <h2 class="err-title">Server address</h2>
-    <div class="glass">
-      <input id="url-input" type="url" inputmode="url" autocomplete="off" spellcheck="false"
-             placeholder="https://&hellip;.trycloudflare.com" />
-      <div style="height:10px"></div>
-      <button class="btn" id="save">Save & connect</button>
-      <button class="linkbtn" id="reset">Reset to the address the app was built with</button>
-      <p class="hint">
-        JURIS connects to your own hosted backend over HTTPS. If the server was restarted
-        and received a new address, paste the new one here &mdash; it is remembered on this
-        phone, and no rebuild is needed. Only secure <b>https://</b> addresses are allowed.
-      </p>
-    </div>
   </div>
 
 <script>
 (function () {
   "use strict";
-  var LS_KEY = "juris.backendUrl";
-  var seedUrl = null;      // from the bundled backend.json
-  var triedUrl = null;      // what we last tried
+  /**
+   * JURIS launcher — automatic, zero-configuration.
+   *
+   * The production deployment address ships inside the APK (backend.json);
+   * the student never enters a URL, key, or any setting. This page simply
+   * verifies the deployment is reachable over HTTPS (no-cors probe: resolves
+   * on any HTTP response, rejects only on network failure) and then loads
+   * the application inside the WebView.
+   */
+  var seedUrl = null;
 
   function el(id) { return document.getElementById(id); }
-  var views = { connecting: el("connecting"), error: el("error"), settings: el("settings") };
+  var views = { connecting: el("connecting"), error: el("error") };
   var statusEl = el("status");
-  var urlInput = el("url-input");
 
   function show(view) {
     Object.keys(views).forEach(function (k) { views[k].classList.toggle("hidden", k !== view); });
   }
 
-  /** Enforce https and reduce to an origin; returns null for anything else. */
+  /** Enforce https and reduce to an origin; anything else is refused. */
   function normalizeUrl(raw) {
     var s = (raw || "").trim();
-    if (!s) return null;
-    if (!/^https:\/\//i.test(s)) {
-      if (/^http:\/\//i.test(s)) return null; // cleartext is refused, by design
-      s = "https://" + s;
-    }
+    if (!s || !/^https:\/\//i.test(s)) return null;
     try {
       var u = new URL(s);
       if (u.protocol !== "https:" || !u.hostname) return null;
@@ -146,10 +106,7 @@
     }
   }
 
-  /**
-   * Probe the backend. A no-cors fetch resolves for ANY http response and
-   * only rejects on network-level failure — exactly "is the server there".
-   */
+  /** Probe the deployment. Resolves on any HTTP response; rejects on network failure. */
   function healthCheck(url, timeoutMs) {
     return new Promise(function (resolve) {
       var settled = false;
@@ -162,68 +119,35 @@
     });
   }
 
-  function activeUrl() {
-    var stored = null;
-    try { stored = localStorage.getItem(LS_KEY); } catch (e) {}
-    return normalizeUrl(stored) || seedUrl || null;
-  }
-
   var connecting = false;
   function connect() {
-    if (connecting) return;
+    if (connecting || !seedUrl) return;
     connecting = true;
     show("connecting");
     statusEl.textContent = "Reaching your tutor\u2026";
-    var url = activeUrl();
-    triedUrl = url;
-    if (!url) { connecting = false; openSettings(); return; }
-    healthCheck(url).then(function (ok) {
+    healthCheck(seedUrl).then(function (ok) {
       connecting = false;
       if (ok) {
         statusEl.textContent = "Opening your study space\u2026";
         // Replace this launcher entry so the Android back button behaves naturally.
-        window.location.replace(url + "/");
+        window.location.replace(seedUrl + "/");
       } else {
         show("error");
-        el("tried-url").textContent = "Tried: " + (triedUrl || "");
       }
     });
   }
 
-  function openSettings() {
-    urlInput.value = activeUrl() || "";
-    show("settings");
-    setTimeout(function () { try { urlInput.focus(); } catch (e) {} }, 60);
-  }
-
   el("retry").addEventListener("click", connect);
-  el("open-settings").addEventListener("click", openSettings);
-  el("gear").addEventListener("click", openSettings);
-
-  el("save").addEventListener("click", function () {
-    var url = normalizeUrl(urlInput.value);
-    if (!url) {
-      urlInput.style.borderColor = "#ef4444";
-      urlInput.focus();
-      return;
-    }
-    urlInput.style.borderColor = "#8b5cf6";
-    try { localStorage.setItem(LS_KEY, url); } catch (e) {}
-    connect();
-  });
-
-  el("reset").addEventListener("click", function () {
-    try { localStorage.removeItem(LS_KEY); } catch (e) {}
-    urlInput.value = seedUrl || "";
-    connect();
-  });
 
   // If we arrive back here via back navigation, connect forward again.
   window.addEventListener("pageshow", function (ev) {
     if (ev.persisted) connect();
   });
 
-  // Load the bundled seed URL, then connect.
+  // Clear any address left by previous versions of the app — the production
+  // URL ships in the APK and is the only address this launcher will ever use.
+  try { localStorage.removeItem("juris.backendUrl"); } catch (e) {}
+
   fetch("backend.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(function (cfg) { seedUrl = normalizeUrl(cfg && cfg.currentUrl); })

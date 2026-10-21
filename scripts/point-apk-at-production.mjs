@@ -9,8 +9,8 @@
  *                                WebView may open it in-app)
  * then rebuilds the debug APK via scripts/build-apk.cmd.
  *
- * The URL can also be changed at runtime from the app (⚙ icon) without a
- * rebuild, but allowNavigation requires this one-time rebuild for a new host.
+ * Note: the in-app settings gear was removed in the final build — the launcher
+ * connects automatically, so a URL change requires this script + rebuild.
  */
 import fs from "node:fs";
 
