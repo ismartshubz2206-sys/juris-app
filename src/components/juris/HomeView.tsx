@@ -26,6 +26,7 @@ import { useAppStore } from "@/store/app-store";
 import { useTutorStore } from "@/store/tutor-store";
 import { api } from "@/lib/api";
 import { SUBJECT_MAP } from "@/lib/subjects";
+import { dailyGreeting, type DailyGreeting } from "@/lib/greetings";
 
 interface RecentConversation {
   id: string;
@@ -46,15 +47,6 @@ interface QuizRow {
   total: number;
 }
 
-function greeting(d: Date): string {
-  const h = d.getHours();
-  if (h < 5) return "Still up?";
-  if (h < 12) return "Good morning";
-  if (h < 17) return "Good afternoon";
-  if (h < 21) return "Good evening";
-  return "Good night";
-}
-
 export function HomeView() {
   const navigate = useAppStore((s) => s.navigate);
   const aiStatus = useAppStore((s) => s.aiStatus);
@@ -71,6 +63,22 @@ export function HomeView() {
     day: "numeric",
     month: "long",
   });
+
+  // Personalised, time-aware greeting. Computed from the pure, deterministic
+  // greetings module; re-checked at most once a minute and stored only when
+  // the day or time band actually changes (no re-render otherwise).
+  const [personal, setPersonal] = useState<DailyGreeting>(() => dailyGreeting(new Date()));
+  useEffect(() => {
+    const tick = () => {
+      const next = dailyGreeting(new Date());
+      setPersonal((prev) =>
+        prev.greeting === next.greeting && prev.subtitle === next.subtitle ? prev : next
+      );
+    };
+    tick();
+    const id = setInterval(tick, 60_000);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -137,9 +145,12 @@ export function HomeView() {
       <header className="pt-safe flex items-start justify-between px-1 pb-6 pt-6">
         <div>
           <p className="text-xs tracking-[0.22em] text-juris-mist uppercase">{dateLabel}</p>
-          <h1 className="mt-1.5 text-[26px] font-semibold leading-tight tracking-tight text-foreground">
-            {greeting(now)}
+          <h1 className="mt-1.5 text-[24px] font-semibold leading-tight tracking-tight text-foreground">
+            {personal.greeting}
           </h1>
+          <p className="mt-1.5 font-serif text-[13px] italic leading-snug text-juris-mist">
+            {personal.subtitle}
+          </p>
         </div>
         <div className="flex items-center gap-1.5">
           <button
