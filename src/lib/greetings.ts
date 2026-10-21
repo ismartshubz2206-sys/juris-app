@@ -28,7 +28,7 @@ export const GREETINGS: Record<TimeBand, string[]> = {
     "Morning, my cute butterfly 💜",
     "Good morning, bacchu ✨",
     "Good morning, Mesup — here's a sunflower for u baccha ☀️",
-    "Hello, Mesup. Let's learn something lovely 💫",
+    "LOVE YOU<3000 bacchu💫",
   ],
   afternoon: [
     "Good afternoon, Mesup 🦋",
@@ -55,8 +55,8 @@ export const GREETINGS: Record<TimeBand, string[]> = {
 
 /** Everyday affectionate subtitles — shown most days. */
 export const SUBTITLES: string[] = [
-  "Just a tiny reminder that someone believes in you 💗",
-  "Your little robot is rooting for you today 🤖💜",
+  "Just a tiny reminder that someone believes in you and thinks about you 💗",
+  "Hamesha apna dhyaan rakhna baccha 💜",
   "Don't forget to be proud of yourself, cute butterfly 🦋",
   "One little step at a time — you've got this, Mesup 💜",
   "You're capable of so much more than you realise ✨",
@@ -66,6 +66,9 @@ export const SUBTITLES: string[] = [
 export const RARE_SUBTITLES: string[] = [
   "I miss u a little extra today, Mesup 🥹❤️",
   "Sending you a little extra love today, bacchu 🥹💜",
+
+  "I miss u soo much today, Mesup 🥹❤️",
+  " LOVE YOU<3000🥹💜",
 ];
 
 /** Deterministic string hash (same input → same number; no storage needed). */
