@@ -114,7 +114,7 @@ re-run; never duplicates. It prints a per-table summary when done.
    | `DATABASE_URL` | your Neon **pooled** string (with `pgbouncer=true&connection_limit=1`) |
    | `DIRECT_URL` | your Neon **direct** string |
    | `GEMINI_API_KEY` | your Google AI Studio key |
-   | `GEMINI_MODEL` | `gemini-3.6-flash` |
+   | `GEMINI_MODEL` | `gemini-3.5-flash-lite` |
    | `GEMINI_TIMEOUT_MS` | `45000` (fits the Hobby 60 s function cap) |
 
 4. Click **Deploy**. The first build takes ~2–3 minutes.
@@ -125,7 +125,7 @@ re-run; never duplicates. It prints a per-table summary when done.
 ```bat
 curl https://<your-app>.vercel.app/api/ai-status
 ```
-must return `{"provider":"gemini","model":"gemini-3.6-flash","configured":true,...}`.
+must return `{"provider":"gemini","model":"gemini-3.5-flash-lite","configured":true,...}`.
 Then check: home screen, first-launch welcome, heart-icon note, chat (real
 Gemini reply), quiz, history persistence — and after a redeploy, that all of
 it still works.

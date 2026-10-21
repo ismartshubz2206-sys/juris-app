@@ -37,11 +37,15 @@ export class ProviderError extends Error {
 }
 
 /**
- * A currently available, fast Flash model with a free tier in Google AI
+ * A currently available, fast Flash-Lite model with a free tier in Google AI
  * Studio (subject to the owner's quota and the model's current terms).
- * Override with GEMINI_MODEL without changing any code.
+ *
+ * Note (measured Oct 2026): gemini-3.6-flash's free tier is capped at ~20
+ * generate-content requests/day, which is too tight for daily tutoring.
+ * gemini-3.5-flash-lite is the pragmatic default; override with GEMINI_MODEL
+ * (e.g. back to gemini-3.6-flash once billing is enabled).
  */
-export const DEFAULT_MODEL = "gemini-3.6-flash";
+export const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
 const DEFAULT_TIMEOUT_MS = 90_000;
 const TEMPERATURE = 0.6;

@@ -84,7 +84,7 @@ test("with a key set, configuration is detected and the model is configurable", 
   assert.equal(info.configured, true);
   assert.equal(info.provider, "gemini");
   assert.equal(info.model, DEFAULT_MODEL, "defaults to the built-in fast model");
-  assert.equal(DEFAULT_MODEL, "gemini-3.6-flash");
+  assert.equal(DEFAULT_MODEL, "gemini-3.5-flash-lite");
 
   process.env.GEMINI_MODEL = "gemini-3.8-flash";
   info = selectedProvider();

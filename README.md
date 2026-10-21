@@ -101,14 +101,14 @@ npm run build:standalone  # adds a self-hostable .next/standalone bundle
 | `DATABASE_URL` | yes | Neon **pooled** PostgreSQL connection (app traffic) — host contains `-pooler`; add `?sslmode=require&pgbouncer=true&connection_limit=1` |
 | `DIRECT_URL` | yes | Neon **direct** PostgreSQL connection — used only by migrations / admin commands |
 | `GEMINI_API_KEY` | yes | Google AI Studio key — **kept only in server env** (create at aistudio.google.com/apikey) |
-| `GEMINI_MODEL` | no | Model override; default `gemini-3.6-flash` (fast, stable, free-tier eligible) |
+| `GEMINI_MODEL` | no | Model override; default `gemini-3.5-flash-lite` (fast, free-tier friendly) |
 | `GEMINI_TIMEOUT_MS` | no | Gemini request timeout in ms (default 90000; use 45000 on Vercel Hobby) |
 
 ### Connecting Gemini
 
 ```env
 GEMINI_API_KEY=your-key-from-aistudio.google.com
-GEMINI_MODEL=gemini-3.6-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 All model requests flow through JURIS's own `/api/chat` and `/api/quiz` routes — the key
@@ -120,8 +120,10 @@ set `GEMINI_API_KEY` / `GEMINI_MODEL` in your hosting provider's server-side env
 settings (Render/Railway/Vercel dashboard, or the server's `.env` when self-hosting) —
 never in frontend or `NEXT_PUBLIC_*` variables.
 
-If the free tier reports frequent transient 503s on `gemini-3.6-flash`, the lighter
-`gemini-3.5-flash-lite` is a currently available fallback — set it via `GEMINI_MODEL`.
+If the free tier reports frequent transient 503s or 429s, remember the model is
+switchable via `GEMINI_MODEL` — e.g. `gemini-3.5-flash-lite` (default, highest
+free allowance) or `gemini-3.6-flash` (better quality; its free tier is capped
+at ~20 requests/day, so enable billing before relying on it).
 
 ---
 
